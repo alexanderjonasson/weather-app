@@ -10,8 +10,11 @@ import {
   formatTime,
   formatVisibility,
   formatWind,
+  getRangePosition,
   getThreeDayForecast,
   getWeatherClass,
+  hasSunTimes,
+  isNight,
 } from "./format.js";
 
 describe("capitalize", () => {
@@ -122,5 +125,46 @@ describe("getThreeDayForecast", () => {
     assert.equal(firstDay.date, "2024-01-02");
     assert.equal(firstDay.minTemp, 6);
     assert.equal(firstDay.maxTemp, 13);
+  });
+});
+
+describe("isNight", () => {
+  const sys = { sunrise: 1000, sunset: 2000 };
+  const coord = { lat: 59.3 };
+
+  test("is night before sunrise and after sunset", () => {
+    assert.equal(isNight({ dt: 999, sys, coord }), true);
+    assert.equal(isNight({ dt: 2001, sys, coord }), true);
+  });
+
+  test("is day between sunrise and sunset", () => {
+    assert.equal(isNight({ dt: 1500, sys, coord }), false);
+  });
+
+  describe("without a sunrise or sunset", () => {
+    const noSun = { sunrise: 0, sunset: 0 };
+    const december = Date.UTC(2026, 11, 5) / 1000;
+    const june = Date.UTC(2026, 5, 21) / 1000;
+
+    test("is night in a northern winter, like Tromsø in December", () => {
+      assert.equal(hasSunTimes({ sys: noSun }), false);
+      assert.equal(isNight({ dt: december, sys: noSun, coord: { lat: 69.6 } }), true);
+    });
+
+    test("is day under the midnight sun", () => {
+      assert.equal(isNight({ dt: june, sys: noSun, coord: { lat: 69.6 } }), false);
+      assert.equal(isNight({ dt: december, sys: noSun, coord: { lat: -75 } }), false);
+    });
+  });
+});
+
+describe("getRangePosition", () => {
+  test("places the bar on the shared scale", () => {
+    assert.deepEqual(getRangePosition(2, 6, 0, 10), { left: 20, width: 40 });
+    assert.deepEqual(getRangePosition(0, 10, 0, 10), { left: 0, width: 100 });
+  });
+
+  test("gives a full bar when every temperature is the same", () => {
+    assert.deepEqual(getRangePosition(3, 3, 3, 3), { left: 0, width: 100 });
   });
 });

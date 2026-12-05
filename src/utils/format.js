@@ -40,6 +40,40 @@ export function getWeatherClass(weatherId) {
   return "weather-default";
 }
 
+// OpenWeather sends 0 for both during polar night and midnight sun
+export function hasSunTimes({ sys }) {
+  return sys.sunrise !== 0 || sys.sunset !== 0;
+}
+
+export function isNight(weather) {
+  const { dt, sys, coord } = weather;
+
+  if (!hasSunTimes(weather)) {
+    // Polar night is the northern winter or the southern summer
+    const month = new Date(dt * 1000).getUTCMonth();
+    const isNorthernWinter = month >= 9 || month <= 2;
+
+    return coord.lat > 0 === isNorthernWinter;
+  }
+
+  return dt < sys.sunrise || dt > sys.sunset;
+}
+
+// Where a day's low-to-high bar sits on a scale shared by all forecast days,
+// in percent. A flat scale gives a full bar instead of dividing by zero.
+export function getRangePosition(min, max, scaleMin, scaleMax) {
+  const span = scaleMax - scaleMin;
+
+  if (span === 0) {
+    return { left: 0, width: 100 };
+  }
+
+  return {
+    left: ((min - scaleMin) / span) * 100,
+    width: ((max - min) / span) * 100,
+  };
+}
+
 // Shifts the time to the city's local time, so read the values back as UTC.
 function toLocalDate(unixTimestamp, timezoneOffset) {
   return new Date((unixTimestamp + timezoneOffset) * 1000);
