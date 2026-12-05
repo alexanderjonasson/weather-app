@@ -1,9 +1,8 @@
 import {
   capitalize,
   formatDate,
-  formatTemperature,
-  formatTime,
-  getWeatherClass,
+  formatDegrees,
+  getCountryName,
   getWeatherIconUrl,
 } from "../utils/format";
 import ForecastList from "./ForecastList";
@@ -22,14 +21,9 @@ function getStatusMessage(loading, error, weather) {
 }
 
 function WeatherCard({ weather, forecast, loading, error, units }) {
-  const weatherClass =
-    weather ? getWeatherClass(weather.weather[0].id) : "weather-default";
-
   let content;
 
-  if (loading) {
-    content = <h1>Loading the weather...</h1>;
-  } else if (error) {
+  if (error) {
     content = (
       <p className="error-message" role="alert">
         {error}
@@ -40,56 +34,51 @@ function WeatherCard({ weather, forecast, loading, error, units }) {
 
     content = (
       <>
-        <h1 className="city-name">{weather.name}</h1>
+        <header className="place">
+          <h1>{weather.name}</h1>
+          <p>
+            {getCountryName(weather.sys.country)},{" "}
+            {formatDate(weather.dt, weather.timezone)}
+          </p>
+        </header>
 
-        <p className="temperature">
-          {formatTemperature(weather.main.temp, units)}
-        </p>
+        <div className="now">
+          <p className="temperature">
+            {formatDegrees(weather.main.temp, units)}
+          </p>
 
-        <p className="feels-like">
-          Feels like {formatTemperature(weather.main.feels_like, units)}
-        </p>
-
-        <p className="weather-description">
-          {capitalize(condition.description)}
-        </p>
-
-        <img
-          className="weather-icon"
-          src={getWeatherIconUrl(condition.icon)}
-          alt={condition.description}
-        />
-
-        <WeatherDetails weather={weather} units={units} />
-
-        <div className="sun-times">
-          <p>🌅 Sunrise {formatTime(weather.sys.sunrise, weather.timezone)}</p>
-
-          <p>🌇 Sunset {formatTime(weather.sys.sunset, weather.timezone)}</p>
+          <div className="condition">
+            <img
+              src={getWeatherIconUrl(condition.icon)}
+              alt=""
+              width="100"
+              height="100"
+            />
+            <p className="description">{capitalize(condition.description)}</p>
+            <p>Feels like {formatDegrees(weather.main.feels_like, units)}</p>
+          </div>
         </div>
 
-        <p className="date">
-          {capitalize(formatDate(weather.dt, weather.timezone))}
-        </p>
+        <WeatherDetails weather={weather} units={units} />
 
         {forecast.length > 0 && (
           <ForecastList forecast={forecast} units={units} />
         )}
       </>
     );
-  } else {
-    content = <h1>Search for a city</h1>;
+  } else if (loading) {
+    content = <p className="placeholder">Loading the weather…</p>;
   }
 
   return (
-    <div className={`card ${weatherClass}`}>
+    <section className={`report ${loading ? "is-loading" : ""}`} aria-busy={loading}>
       {/* Not visible, but read out by screen readers */}
       <p className="visually-hidden" role="status">
         {getStatusMessage(loading, error, weather)}
       </p>
 
       {content}
-    </div>
+    </section>
   );
 }
 

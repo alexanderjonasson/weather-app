@@ -6,18 +6,21 @@ By [Alexander Jonasson](https://github.com/alexanderjonasson).
 
 **Live:** [weather-app-nu-opal-37.vercel.app](https://weather-app-nu-opal-37.vercel.app)
 
+![Stockholm with broken clouds: a large 4°, six details in a grid and low-to-high bars for the next three days](docs/screenshot.png)
+
 ## Features
 
 - City search with suggestions as you type (debounce and aborted requests)
 - Weather for your current location via the browser's geolocation
 - Temperature, "feels like", conditions, humidity, wind, pressure, visibility, and sunrise and sunset in the city's local time
-- Forecast for the next three days (high/low temperature)
+- Forecast for the next three days, with low-to-high bars on a scale shared by all three days, so you can compare them at a glance
 - Switch between °C and °F, remembered between visits
-- Recent searches, saved in `localStorage`
-- The background changes with the type of weather
+- Recent searches, saved in `localStorage`. The app opens on the last city you looked at, or Stockholm on a first visit
+- The whole page takes the colour of the sky: it follows the type of weather and turns dark after sunset in the city you look at
+- Handles polar night and midnight sun, when OpenWeather sends no sunrise or sunset
 - Clear error messages (unknown city, invalid API key, too many requests, no internet connection)
 - Responsive design and keyboard support in the search field (arrow keys, Enter, Escape)
-- Unit tests for the formatting and forecast logic
+- Unit tests for the formatting, forecast and day/night logic
 
 ## Tech stack
 
@@ -56,8 +59,8 @@ Other commands: `npm run build`, `npm run preview`, `npm run lint` and `npm test
 ```
 src/
   api/weather.js               Requests to OpenWeather and error handling
-  utils/format.js              Time/date and unit formatting, weather classes, forecast grouping
-  utils/format.test.js         Tests for the formatting and forecast logic
+  utils/format.js              Time/date and unit formatting, weather classes, day/night, forecast grouping
+  utils/format.test.js         Tests for the formatting, forecast and day/night logic
   utils/geolocation.js         Gets the user's position
   utils/storage.js             Safe localStorage helpers
   hooks/useWeather.js          State and searches for weather and forecast
