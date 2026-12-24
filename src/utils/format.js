@@ -8,6 +8,20 @@ export function getCountryName(countryCode) {
   return regionNames.of(countryCode);
 }
 
+// The API can return several places with the same name, state and country
+export function removeRepeatedCities(cities) {
+  return cities.filter(
+    (city, index) =>
+      index ===
+      cities.findIndex(
+        (other) =>
+          other.name === city.name &&
+          other.state === city.state &&
+          other.country === city.country,
+      ),
+  );
+}
+
 export function getWeatherIconUrl(iconCode) {
   return `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
 }

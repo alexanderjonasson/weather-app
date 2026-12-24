@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { getCitySuggestions } from "../api/weather";
+import { removeRepeatedCities } from "../utils/format";
 
 const DEBOUNCE_MS = 400;
 const MIN_QUERY_LENGTH = 3;
@@ -38,7 +39,9 @@ export function useCitySuggestions() {
       controllerRef.current = controller;
 
       try {
-        setSuggestions(await getCitySuggestions(query, controller.signal));
+        setSuggestions(
+          removeRepeatedCities(await getCitySuggestions(query, controller.signal)),
+        );
       } catch (error) {
         if (error.name !== "AbortError") {
           console.error(error.message);
