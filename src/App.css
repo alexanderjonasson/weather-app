@@ -1,8 +1,8 @@
 /* The whole page takes the colour of the sky in the city you look at */
 .sky {
-  --bg: #2f6fb8;
+  --bg: #2a66ab;
   --ink: #fff;
-  --soft: rgba(255, 255, 255, 0.75);
+  --soft: rgba(255, 255, 255, 0.85);
   --line: rgba(255, 255, 255, 0.3);
 
   min-height: 100vh;
@@ -13,11 +13,11 @@
 }
 
 .weather-clear {
-  --bg: #2f7fd8;
+  --bg: #2364b0;
 }
 
 .weather-clouds {
-  --bg: #6f8295;
+  --bg: #566879;
 }
 
 .weather-rain {
@@ -31,7 +31,7 @@
 .weather-snow,
 .weather-mist {
   --ink: #1d2a36;
-  --soft: rgba(29, 42, 54, 0.7);
+  --soft: rgba(29, 42, 54, 0.8);
   --line: rgba(29, 42, 54, 0.2);
 }
 
