@@ -15,12 +15,30 @@ import {
   getWeatherClass,
   hasSunTimes,
   isNight,
+  removeRepeatedCities,
 } from "./format.js";
 
 describe("capitalize", () => {
   test("capitalizes the first letter only", () => {
     assert.equal(capitalize("light rain"), "Light rain");
     assert.equal(capitalize(""), "");
+  });
+});
+
+describe("removeRepeatedCities", () => {
+  test("keeps the first of the cities that would look the same", () => {
+    const cities = [
+      { name: "Göteborg", country: "SE", lat: 57.7 },
+      { name: "Göteborg", country: "SE", lat: 57.6 },
+      { name: "Paris", state: "Texas", country: "US", lat: 33.7 },
+      { name: "Paris", state: "Tennessee", country: "US", lat: 36.3 },
+      { name: "Paris", country: "FR", lat: 48.9 },
+    ];
+
+    assert.deepEqual(
+      removeRepeatedCities(cities).map((city) => city.lat),
+      [57.7, 33.7, 36.3, 48.9],
+    );
   });
 });
 
