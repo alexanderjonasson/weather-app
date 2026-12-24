@@ -20,7 +20,7 @@ By [Alexander Jonasson](https://github.com/alexanderjonasson).
 - Handles polar night and midnight sun, when OpenWeather sends no sunrise or sunset
 - Clear error messages (unknown city, invalid API key, too many requests, no internet connection)
 - Responsive design and keyboard support in the search field (arrow keys, Enter, Escape)
-- Unit tests for the formatting, forecast and day/night logic
+- Unit tests for the formatting, forecast and day/night logic, and for the text contrast on every sky
 
 ## Tech stack
 
@@ -61,6 +61,7 @@ src/
   api/weather.js               Requests to OpenWeather and error handling
   utils/format.js              Time/date and unit formatting, weather classes, day/night, forecast grouping
   utils/format.test.js         Tests for the formatting, forecast and day/night logic
+  contrast.test.js             Tests that the text can be read on every sky
   utils/geolocation.js         Gets the user's position
   utils/storage.js             Safe localStorage helpers
   hooks/useWeather.js          State and searches for weather and forecast
